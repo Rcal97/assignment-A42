@@ -8,7 +8,7 @@
 - Santo Genovese
 
 ## Dati
-Dataset *Molecular Biology (Promoter Gene Sequences)* dell'UCI Machine Learning Repository: 106 sequenze di DNA di 57 nucleotidi (posizioni da −50 a +7 rispetto al sito di inizio della trascrizione, senza posizione 0), di cui 53 promotori di *Escherichia coli* e 53 non promotori. Secondo la documentazione del dataset, i non promotori sono sottostringhe contigue, in parte sovrapposte, di un unico frammento di DNA di circa 1,5 kb del batteriofago T7; il nome di ciascuno indica la sua posizione nel frammento.
+Dataset *Molecular Biology (Promoter Gene Sequences)* dell'UCI Machine Learning Repository: 106 sequenze di DNA di 57 nucleotidi (posizioni da −50 a +7 rispetto al sito di inizio della trascrizione, senza posizione 0), di cui 53 promotori di *Escherichia coli* e 53 non promotori. Secondo la documentazione del dataset, i non promotori sono sottostringhe contigue, in parte sovrapposte, di una sequenza di circa 1500 nucleotidi, e il nome di ciascuno indica la sua posizione nella sequenza; secondo l'articolo che ha introdotto il dataset (Towell, Shavlik & Noordewier, 1990, AAAI-90), si tratta di un frammento del batteriofago T7. Anche alcuni promotori sono correlati tra loro (promotori di operoni dell'RNA ribosomiale e i due promotori del gene *uvrB*).
 
 > Harley, C., Reynolds, R., Noordewier, M. (1990). *Molecular Biology (Promoter Gene Sequences)*. UCI Machine Learning Repository. https://doi.org/10.24432/C5S01D — licenza CC BY 4.0.
 
@@ -35,8 +35,7 @@ I dati **non** sono inclusi nel repository: si scaricano con `data/download_data
 - **Valutazione:** cross-validation stratificata ripetuta (5 fold × 20 ripetizioni, stesse suddivisioni per A, B e C); metrica: balanced accuracy.
 - **Controlli aggiuntivi:** classificatore banale (classe più frequente) e test di permutazione delle etichette (1000 permutazioni).
 - **Interpretazione:** coefficienti della regressione logistica della rappresentazione B, raccolti nei 100 modelli della cross-validation (ciascuno addestrato solo sul proprio fold di training).
-- **Analisi di sensibilità:** poiché i non promotori si sovrappongono, il confronto è ripetuto con una cross-validation stratificata a gruppi (5 fold × 20 ripetizioni) che mantiene sempre nello stesso fold i non promotori sovrapposti.
-- Tutte le operazioni casuali usano seed fissi: rieseguendo il notebook si ottengono gli stessi numeri.
+- **Analisi di sensibilità:** poiché alcune sequenze sono correlate (non promotori sovrapposti; promotori che condividono un tratto identico di almeno 20 nucleotidi), il confronto è ripetuto con una cross-validation stratificata a gruppi (5 fold × 20 ripetizioni) che mantiene sempre nello stesso fold le sequenze correlate; oltre alla balanced accuracy di ogni fold si riporta quella out-of-fold (una per ripetizione).
 
 ## Struttura del repository
 ```
@@ -84,6 +83,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/01_esplorazione_GC
 - `results/tabella5_cv_a_gruppi.csv` – analisi di sensibilità con cross-validation a gruppi
 - `results/punteggi_cv.csv` – punteggi di tutti i fold (cross-validation principale)
 - `results/punteggi_cv_gruppi.csv` – punteggi di tutti i fold (cross-validation a gruppi)
+- `results/punteggi_oof_gruppi.csv` – balanced accuracy out-of-fold per ripetizione (cross-validation a gruppi)
 
 La discussione completa è in `report.pdf`.
 
