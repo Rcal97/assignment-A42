@@ -42,6 +42,7 @@ I dati **non** sono inclusi nel repository: si scaricano con `data/download_data
 ```
 assignment-A42/
 ├── README.md
+├── LICENSE
 ├── requirements.txt
 ├── data/
 │   └── download_data.py      # scarica ed estrae il dataset in data/raw/
@@ -66,6 +67,12 @@ jupyter lab
 
 In JupyterLab aprire `notebooks/01_esplorazione_GC.ipynb` ed eseguire **Kernel → Restart Kernel and Run All Cells**. Figure e tabelle vengono salvate in `results/`.
 
+In alternativa, il notebook si può eseguire per intero da riga di comando, senza aprire JupyterLab:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/01_esplorazione_GC.ipynb --ExecutePreprocessor.timeout=600
+```
+
 ## Risultati
 - `results/fig1_profilo_GC.png` – profilo del GC per posizione nelle due classi (media ± 1 errore standard)
 - `results/fig2_distribuzioni_GC.png` – distribuzioni del GC globale e per finestra
@@ -79,3 +86,6 @@ In JupyterLab aprire `notebooks/01_esplorazione_GC.ipynb` ed eseguire **Kernel �
 - `results/punteggi_cv_gruppi.csv` – punteggi di tutti i fold (cross-validation a gruppi)
 
 La discussione completa è in `report.pdf`.
+
+## Licenza
+Il codice è distribuito con licenza MIT (vedi `LICENSE`). Il dataset appartiene ai rispettivi autori ed è distribuito dall'UCI Machine Learning Repository con licenza CC BY 4.0.
