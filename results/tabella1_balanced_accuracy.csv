@@ -1,0 +1,4 @@
+,balanced accuracy media,deviazione standard
+A - GC globale,0.668,0.081
+B - GC a finestre,0.831,0.075
+C - Controllo (finestre su sequenze rimescolate),0.668,0.093
