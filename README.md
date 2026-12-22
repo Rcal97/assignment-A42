@@ -1,0 +1,76 @@
+# A42 – Composizione locale dei promotori
+
+**Domanda:** il contenuto in GC calcolato su finestre fisse lungo la sequenza distingue i promotori batterici dai non promotori meglio del contenuto in GC globale?
+
+## Gruppo
+- Raffaele Calcagno
+- Francesco Pirozzi
+- Santo Genovese
+
+## Dati
+Dataset *Molecular Biology (Promoter Gene Sequences)* dell'UCI Machine Learning Repository: 106 sequenze di *Escherichia coli* di 57 nucleotidi (posizioni da −50 a +7 rispetto al sito di inizio della trascrizione, senza posizione 0), di cui 53 promotori e 53 non promotori.
+
+> Harley, C., Reynolds, R., Noordewier, M. (1990). *Molecular Biology (Promoter Gene Sequences)*. UCI Machine Learning Repository. https://doi.org/10.24432/C5S01D — licenza CC BY 4.0.
+
+I dati **non** sono inclusi nel repository: si scaricano con `data/download_data.py`, che stampa l'impronta SHA-256 dell'archivio scaricato. Valore atteso:
+
+```
+56d462fe7e27dfece24dd5033e2c359c604b5675f5ba448eb0a9ceb7284b4eb2
+```
+
+## Metodo in breve
+- **Contenuto in GC:** (G + C) / (A + C + G + T). Il controllo di qualità verifica che le sequenze contengano solo A, C, G, T; nel dataset non sono presenti basi ambigue.
+- **Finestre fisse**, definite prima dell'analisi sulla base degli elementi noti dei promotori di *E. coli*:
+
+  | Finestra | Posizioni | Lunghezza |
+  |---|---|---|
+  | W1 | −50 … −36 | 15 |
+  | W2 | −35 … −30 | 6 |
+  | W3 | −29 … −13 | 17 |
+  | W4 | −12 … −7 | 6 |
+  | W5 | −6 … +7 | 13 |
+
+- **Rappresentazioni confrontate:** A = GC globale (1 variabile); B = GC nelle 5 finestre; C = controllo, GC nelle 5 finestre calcolato su sequenze con nucleotidi rimescolati (stessa composizione globale, posizione distrutta).
+- **Classificatore:** regressione logistica preceduta da standardizzazione, in un'unica pipeline addestrata solo sui dati di training di ogni fold.
+- **Valutazione:** cross-validation stratificata ripetuta (5 fold × 20 ripetizioni, stesse suddivisioni per A, B e C); metrica: balanced accuracy.
+- **Controlli aggiuntivi:** classificatore banale (classe più frequente) e test di permutazione delle etichette (1000 permutazioni).
+- Tutte le operazioni casuali usano seed fissi: rieseguendo il notebook si ottengono gli stessi numeri.
+
+## Struttura del repository
+```
+assignment-A42/
+├── README.md
+├── requirements.txt
+├── data/
+│   └── download_data.py      # scarica ed estrae il dataset in data/raw/
+├── notebooks/
+│   └── 01_esplorazione_GC.ipynb
+├── results/                  # figure e tabelle prodotte dal notebook
+└── report.pdf
+```
+
+## Come riprodurre i risultati
+Testato con Python 3.14 su Ubuntu (WSL).
+
+```bash
+git clone <URL del repository>
+cd assignment-A42
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python data/download_data.py
+jupyter lab
+```
+
+In JupyterLab aprire `notebooks/01_esplorazione_GC.ipynb` ed eseguire **Kernel → Restart Kernel and Run All Cells**. Figure e tabelle vengono salvate in `results/`.
+
+## Risultati
+- `results/fig1_profilo_GC.png` – profilo del GC per posizione nelle due classi
+- `results/fig2_distribuzioni_GC.png` – distribuzioni del GC globale e per finestra
+- `results/fig3_balanced_accuracy_cv.png` – balanced accuracy di A, B e C nei fold di test
+- `results/tabella1_balanced_accuracy.csv` – media e deviazione standard per rappresentazione
+- `results/tabella2_stabilita.csv` – differenze appaiate B − A e B − C
+- `results/tabella3_permutazione.csv` – test di permutazione delle etichette
+- `results/punteggi_cv.csv` – punteggi di tutti i fold
+
+La discussione completa è in `report.pdf`.
