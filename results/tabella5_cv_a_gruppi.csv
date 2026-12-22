@@ -1,0 +1,4 @@
+,balanced accuracy media,deviazione standard,mediana,IQR (Q3 - Q1)
+A - GC globale,0.68,0.122,0.652,0.197
+B - GC a finestre,0.82,0.075,0.805,0.108
+C - Controllo (finestre su sequenze rimescolate),0.665,0.128,0.683,0.179

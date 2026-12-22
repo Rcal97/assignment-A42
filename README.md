@@ -8,7 +8,7 @@
 - Santo Genovese
 
 ## Dati
-Dataset *Molecular Biology (Promoter Gene Sequences)* dell'UCI Machine Learning Repository: 106 sequenze di *Escherichia coli* di 57 nucleotidi (posizioni da −50 a +7 rispetto al sito di inizio della trascrizione, senza posizione 0), di cui 53 promotori e 53 non promotori.
+Dataset *Molecular Biology (Promoter Gene Sequences)* dell'UCI Machine Learning Repository: 106 sequenze di DNA di 57 nucleotidi (posizioni da −50 a +7 rispetto al sito di inizio della trascrizione, senza posizione 0), di cui 53 promotori di *Escherichia coli* e 53 non promotori. Secondo la documentazione del dataset, i non promotori sono sottostringhe contigue, in parte sovrapposte, di un unico frammento di DNA di circa 1,5 kb del batteriofago T7; il nome di ciascuno indica la sua posizione nel frammento.
 
 > Harley, C., Reynolds, R., Noordewier, M. (1990). *Molecular Biology (Promoter Gene Sequences)*. UCI Machine Learning Repository. https://doi.org/10.24432/C5S01D — licenza CC BY 4.0.
 
@@ -34,8 +34,9 @@ I dati **non** sono inclusi nel repository: si scaricano con `data/download_data
 - **Classificatore:** regressione logistica preceduta da standardizzazione, in un'unica pipeline addestrata solo sui dati di training di ogni fold.
 - **Valutazione:** cross-validation stratificata ripetuta (5 fold × 20 ripetizioni, stesse suddivisioni per A, B e C); metrica: balanced accuracy.
 - **Controlli aggiuntivi:** classificatore banale (classe più frequente) e test di permutazione delle etichette (1000 permutazioni).
-- Tutte le operazioni casuali usano seed fissi: rieseguendo il notebook si ottengono gli stessi numeri.
 - **Interpretazione:** coefficienti della regressione logistica della rappresentazione B, raccolti nei 100 modelli della cross-validation (ciascuno addestrato solo sul proprio fold di training).
+- **Analisi di sensibilità:** poiché i non promotori si sovrappongono, il confronto è ripetuto con una cross-validation stratificata a gruppi (5 fold × 20 ripetizioni) che mantiene sempre nello stesso fold i non promotori sovrapposti.
+- Tutte le operazioni casuali usano seed fissi: rieseguendo il notebook si ottengono gli stessi numeri.
 
 ## Struttura del repository
 ```
@@ -54,7 +55,7 @@ assignment-A42/
 Testato con Python 3.14 su Ubuntu (WSL).
 
 ```bash
-git clone <URL del repository>
+git clone https://github.com/Rcal97/assignment-A42.git
 cd assignment-A42
 python3 -m venv .venv
 source .venv/bin/activate
@@ -73,6 +74,8 @@ In JupyterLab aprire `notebooks/01_esplorazione_GC.ipynb` ed eseguire **Kernel �
 - `results/tabella2_stabilita.csv` – differenze appaiate B − A e B − C
 - `results/tabella3_permutazione.csv` – test di permutazione delle etichette
 - `results/tabella4_coefficienti.csv` – coefficienti della regressione logistica per finestra (media, deviazione standard, stabilità del segno)
-- `results/punteggi_cv.csv` – punteggi di tutti i fold
+- `results/tabella5_cv_a_gruppi.csv` – analisi di sensibilità con cross-validation a gruppi
+- `results/punteggi_cv.csv` – punteggi di tutti i fold (cross-validation principale)
+- `results/punteggi_cv_gruppi.csv` – punteggi di tutti i fold (cross-validation a gruppi)
 
 La discussione completa è in `report.pdf`.
