@@ -35,6 +35,7 @@ I dati **non** sono inclusi nel repository: si scaricano con `data/download_data
 - **Valutazione:** cross-validation stratificata ripetuta (5 fold × 20 ripetizioni, stesse suddivisioni per A, B e C); metrica: balanced accuracy.
 - **Controlli aggiuntivi:** classificatore banale (classe più frequente) e test di permutazione delle etichette (1000 permutazioni).
 - Tutte le operazioni casuali usano seed fissi: rieseguendo il notebook si ottengono gli stessi numeri.
+- **Interpretazione:** coefficienti della regressione logistica della rappresentazione B, raccolti nei 100 modelli della cross-validation (ciascuno addestrato solo sul proprio fold di training).
 
 ## Struttura del repository
 ```
@@ -65,12 +66,13 @@ jupyter lab
 In JupyterLab aprire `notebooks/01_esplorazione_GC.ipynb` ed eseguire **Kernel → Restart Kernel and Run All Cells**. Figure e tabelle vengono salvate in `results/`.
 
 ## Risultati
-- `results/fig1_profilo_GC.png` – profilo del GC per posizione nelle due classi
+- `results/fig1_profilo_GC.png` – profilo del GC per posizione nelle due classi (media ± 1 errore standard)
 - `results/fig2_distribuzioni_GC.png` – distribuzioni del GC globale e per finestra
 - `results/fig3_balanced_accuracy_cv.png` – balanced accuracy di A, B e C nei fold di test
-- `results/tabella1_balanced_accuracy.csv` – media e deviazione standard per rappresentazione
+- `results/tabella1_balanced_accuracy.csv` – media, deviazione standard, mediana e IQR per rappresentazione
 - `results/tabella2_stabilita.csv` – differenze appaiate B − A e B − C
 - `results/tabella3_permutazione.csv` – test di permutazione delle etichette
+- `results/tabella4_coefficienti.csv` – coefficienti della regressione logistica per finestra (media, deviazione standard, stabilità del segno)
 - `results/punteggi_cv.csv` – punteggi di tutti i fold
 
 La discussione completa è in `report.pdf`.
