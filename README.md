@@ -52,7 +52,7 @@ assignment-A42/
 ```
 
 ## Come riprodurre i risultati
-Testato con Python 3.14 su Ubuntu (WSL).
+**Requisiti:** Python 3.12 o superiore (testato con Python 3.14 su Ubuntu/WSL). Le versioni esatte delle librerie sono indicate in `requirements.txt`.
 
 ```bash
 git clone https://github.com/Rcal97/assignment-A42.git
@@ -60,17 +60,22 @@ cd assignment-A42
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python data/download_data.py
 jupyter lab
 ```
 
-In JupyterLab aprire `notebooks/01_esplorazione_GC.ipynb` ed eseguire **Kernel → Restart Kernel and Run All Cells**. Figure e tabelle vengono salvate in `results/`.
+Su Windows (senza WSL) i comandi per l'ambiente sono `python -m venv .venv` e `.venv\Scripts\activate`.
+
+In JupyterLab aprire `notebooks/01_esplorazione_GC.ipynb` ed eseguire **Kernel → Restart Kernel and Run All Cells**. Se i dati non sono presenti, il notebook li scarica automaticamente con `data/download_data.py` (serve una connessione a internet); in alternativa si possono scaricare prima con `python data/download_data.py`. Figure e tabelle vengono salvate in `results/`.
 
 In alternativa, il notebook si può eseguire per intero da riga di comando, senza aprire JupyterLab:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_esplorazione_GC.ipynb --ExecutePreprocessor.timeout=600
 ```
+
+Per consultare i risultati senza installare nulla basta aprire il notebook su GitHub, dove è salvato con tutti gli output.
+
+Con le versioni indicate in `requirements.txt` si ottengono esattamente i numeri della relazione. Con versioni diverse di scikit-learn le suddivisioni della cross-validation a gruppi possono cambiare, e i valori di quell'analisi differire leggermente.
 
 ## Risultati
 - `results/fig1_profilo_GC.png` – profilo del GC per posizione nelle due classi (media ± 1 errore standard)
